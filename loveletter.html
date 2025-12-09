@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Secret Letter Just For You, My Love</title>
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background-color: #f8bbd0;
+        font-family: 'Playfair Display', serif;
+        overflow: hidden;
+        perspective: 1000px;
+    }
+
+    .envelope-wrapper {
+        position: relative;
+        width: 500px;
+        height: 350px;
+        cursor: pointer;
+        z-index: 10;
+        transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .letter {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        min-height: 100%;
+        background-color: #fffde7;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        padding: 40px;
+        box-sizing: border-box;
+        z-index: 5;
+        transform: scale(0.8);
+        transition: transform 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) 1.2s, opacity 0.3s 1.2s, box-shadow 0.3s 1.2s;
+        opacity: 0;
+        text-align: left;
+        overflow-y: auto;
+    }
+
+    .letter-content {
+        font-size: 1.1em;
+        line-height: 1.8;
+        color: #5d4037;
+    }
+    .letter-content h1 {
+        color: #d81b60;
+        font-family: 'Dancing Script', cursive;
+        font-size: 3em;
+        text-align: center;
+        margin-top: 0;
+        margin-bottom: 20px;
+    }
+    .signature {
+        margin-top: 40px;
+        text-align: right;
+        font-style: italic;
+        font-size: 1.4em;
+        color: #880e4f;
+    }
+    .signature::before {
+        content: '♡';
+        margin-right: 5px;
+    }
+
+    .envelope {
+        position: relative;
+        background-color: #e91e63;
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        transition: opacity 0.5s ease;
+    }
+    .envelope::before, .envelope::after {
+        content: '';
+        position: absolute;
+        border-style: solid;
+        transition: opacity 0.5s ease;
+    }
+    .envelope::before { 
+        bottom: 0;
+        left: 0;
+        border-width: 175px 250px 0 250px;
+        border-color: #c2185b transparent transparent transparent; 
+        z-index: 2;
+    }
+    .envelope::after { 
+        top: 0;
+        left: 0;
+        border-width: 175px 250px 175px 250px;
+        border-color: #ff80ab transparent transparent transparent;
+        transform-origin: top;
+        transition: transform 0.3s ease-in-out, opacity 0.3s ease;
+        z-index: 7;
+    }
+
+    .envelope.hide-flaps::before,
+    .envelope.hide-flaps::after {
+        opacity: 0;
+    }
+
+    .envelope-wrapper.open {
+        opacity: 0;
+        transform: translate(0, -120px) scale(0.5);
+    }
+
+    .letter-solo {
+        position: fixed;
+        width: 80%;
+        max-width: 700px;
+        height: auto;
+        max-height: 90%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0;
+        z-index: 5;
+        pointer-events: none;
+        background-color: #fffde7;
+        border-radius: 12px;
+        padding: 50px;
+        box-sizing: border-box;
+        overflow-y: auto;
+        transition: transform 1s ease 0.8s, opacity 1s ease 0.8s;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+
+    .letter-solo.open {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: #ff4081;
+        transform: rotate(-45deg);
+        z-index: 20;
+        opacity: 0;
+        pointer-events: none;
+    }
+    .heart::before, .heart::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: #ff4081;
+        border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { top: 0; left: 10px; }
+
+    @keyframes floatHeart {
+        0% { transform: translate(0,0) rotate(-45deg) scale(0.5); opacity: 1; }
+        100% { transform: translate(var(--x), var(--y)) rotate(calc(var(--r))) scale(0); opacity: 0; }
+    }
+    .heart.animate {
+        animation: floatHeart 2s ease-out forwards;
+        animation-delay: var(--delay);
+    }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="envelope-wrapper" id="envelopeWrapper">
+    <div class="letter">
+        <div class="letter-content">
+            <h1>My superr dandaa cutieee babi mylin,</h1>
+            <p>hihi wala akong nabili na paper so naisip ko ganto nalang since it naman ako HAHAHAHAHA eme nw</p>
+            <p>I wanted this message to feel special, na tulad netong envelope na inopen mo pagkaclick its almost like a piece of my heart you could open whenever you need a reminder of how much you mean to me.</p>
+            <p>Gusto ko lang sabihin sayo na no matter what, i will never give up on you bb, you could show me the worst parts of yourself, and i'll still be here loving you bb. I don't care how tough things get, i will always choose you, for 3 years na kinaya natin, mas kakayanin pa natin ung mga susunod. I LOVE YOUU SO MUCHH BABI. sukuan nako ng lahat wag lang ikaw sayo ko lang kasi nakita sarili ko kung paano Sumaya, ikaw yung rason kung bakit hindi kuna kailangan mag hanap ng IBA ikaw Nayan ehh</p>
+            <p>Every moment with you is precious. I cherish your smile, your laughter, and every gentle word that comes from your heart. You make my world brighter every day, and I hope this letter reminds you how deeply you are loved.</p>
+            <div class="signature">
+                Forever Yours,<br>
+                babi dyanell mo
+            </div>
+        </div>
+    </div>
+    <div class="envelope"></div>
+</div>
+
+<div class="letter-solo" id="letterSolo">
+    <div class="letter-content">
+        <h1>My superr dandaa cutieee babi mylin,</h1>
+        <p>hihi wala akong nabili na paper so naisip ko ganto nalang since it naman ako HAHAHAHAHA eme nw</p>
+        <p>I wanted this message to feel special, na tulad netong envelope na inopen mo pagkaclick its almost like a piece of my heart you could open whenever you need a reminder of how much you mean to me.</p>
+        <p>Gusto ko lang sabihin sayo na no matter what, i will never give up on you bb, you could show me the worst parts of yourself, and i'll still be here loving you bb. I don't care how tough things get, i will always choose you, for 3 years na kinaya natin, mas kakayanin pa natin ung mga susunod. I LOVE YOUU SO MUCHH BABI. sukuan nako ng lahat wag lang ikaw sayo ko lang kasi nakita sarili ko kung paano Sumaya, ikaw yung rason kung bakit hindi kuna kailangan mag hanap ng IBA ikaw Nayan ehh</p>
+        <p>Every moment with you is precious. I cherish your smile, your laughter, and every gentle word that comes from your heart. You make my world brighter every day, and I hope this letter reminds you how deeply you are loved.</p>
+        <div class="signature">
+            Forever Yours,<br>
+            babi dyanell mo
+        </div>
+    </div>
+</div>
+
+<script>
+const envelopeWrapper = document.getElementById('envelopeWrapper');
+const letterSolo = document.getElementById('letterSolo');
+let isOpen = false;
+
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+
+    const startX = Math.random() * 80 - 40;
+    const startY = Math.random() * 50 - 60;
+
+    heart.style.left = `calc(50% + ${startX}px)`;
+    heart.style.top = `calc(50% + ${startY}px)`;
+
+    const explosionDistance = 400 + Math.random()*200;
+    heart.style.setProperty('--x', `${(Math.random() * explosionDistance - explosionDistance/2)}px`);
+    heart.style.setProperty('--y', `${-(Math.random() * (explosionDistance + 200))}px`);
+    heart.style.setProperty('--r', `${(Math.random() * 720 - 360)}deg`);
+    heart.style.setProperty('--delay', `${Math.random()*0.5}s`);
+
+    envelopeWrapper.appendChild(heart);
+
+    setTimeout(() => heart.classList.add('animate'), 10);
+    setTimeout(() => heart.remove(), 2500);
+}
+
+envelopeWrapper.addEventListener('click', () => {
+    if (isOpen) return;
+    isOpen = true;
+
+    document.querySelector('.envelope').classList.add('hide-flaps');
+    document.querySelector('.letter').style.opacity = 0;
+
+    for (let i = 0; i < 40; i++) createHeart();
+
+    setTimeout(() => envelopeWrapper.classList.add('open'), 500);
+    setTimeout(() => letterSolo.classList.add('open'), 1500);
+});
+</script>
+
+</body>
+</html>
